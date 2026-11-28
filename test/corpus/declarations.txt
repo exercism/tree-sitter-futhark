@@ -1,0 +1,268 @@
+==================
+Function with typed parameters
+==================
+
+def is_leap (year: i32): bool =
+  year % 4 == 0 && (year % 100 != 0 || year % 400 == 0)
+
+---
+
+(source_file
+  (value_declaration
+    (identifier)
+    (parenthesized_pattern
+      (typed_pattern
+        (identifier)
+        (type_name
+          (identifier))))
+    (type_name
+      (identifier))
+    (binary_expression
+      (binary_expression
+        (binary_expression
+          (identifier)
+          (operator)
+          (number))
+        (operator)
+        (number))
+      (operator)
+      (parenthesized_expression
+        (binary_expression
+          (binary_expression
+            (binary_expression
+              (identifier)
+              (operator)
+              (number))
+            (operator)
+            (number))
+          (operator)
+          (binary_expression
+            (binary_expression
+              (identifier)
+              (operator)
+              (number))
+            (operator)
+            (number)))))))
+
+==================
+Value with a function type
+==================
+
+def letter: u8 -> bool = \c -> c == 'a'
+
+---
+
+(source_file
+  (value_declaration
+    (identifier)
+    (function_type
+      (type_name
+        (identifier))
+      (type_name
+        (identifier)))
+    (lambda
+      (identifier)
+      (binary_expression
+        (identifier)
+        (operator)
+        (char)))))
+
+==================
+Top-level let and local def
+==================
+
+let all_letters = 0b11111111111111111111111111u32
+
+local def id (x: i32) = x
+
+---
+
+(source_file
+  (value_declaration
+    (identifier)
+    (number))
+  (local_declaration
+    (value_declaration
+      (identifier)
+      (parenthesized_pattern
+        (typed_pattern
+          (identifier)
+          (type_name
+            (identifier))))
+      (identifier))))
+
+==================
+Size parameters
+==================
+
+def distance [n] (strand1: [n]u8) (strand2: [n]u8): i32 =
+  map2 (\a b -> if a == b then 0 else 1) strand1 strand2 |> i32.sum
+
+---
+
+(source_file
+  (value_declaration
+    (identifier)
+    (size_parameter
+      (identifier))
+    (parenthesized_pattern
+      (typed_pattern
+        (identifier)
+        (array_type
+          (identifier)
+          (type_name
+            (identifier)))))
+    (parenthesized_pattern
+      (typed_pattern
+        (identifier)
+        (array_type
+          (identifier)
+          (type_name
+            (identifier)))))
+    (type_name
+      (identifier))
+    (binary_expression
+      (application
+        (application
+          (application
+            (identifier)
+            (parenthesized_expression
+              (lambda
+                (identifier)
+                (identifier)
+                (if_expression
+                  (binary_expression
+                    (identifier)
+                    (operator)
+                    (identifier))
+                  (number)
+                  (number)))))
+          (identifier))
+        (identifier))
+      (operator)
+      (qualified_name
+        (identifier)
+        (identifier)))))
+
+==================
+Unit and tuple parameters
+==================
+
+def total(): u64 = u64.i64 (-1)
+
+def check (code: i32, mask: i32): bool = code & mask == 0
+
+---
+
+(source_file
+  (value_declaration
+    (identifier)
+    (unit)
+    (type_name
+      (identifier))
+    (application
+      (qualified_name
+        (identifier)
+        (identifier))
+      (parenthesized_expression
+        (unary_expression
+          (operator)
+          (number)))))
+  (value_declaration
+    (identifier)
+    (tuple_pattern
+      (typed_pattern
+        (identifier)
+        (type_name
+          (identifier)))
+      (typed_pattern
+        (identifier)
+        (type_name
+          (identifier))))
+    (type_name
+      (identifier))
+    (binary_expression
+      (binary_expression
+        (identifier)
+        (operator)
+        (identifier))
+      (operator)
+      (number))))
+
+==================
+Type parameter and entry point
+==================
+
+entry main 't [n] (xs: [n]t): [n]t = xs
+
+---
+
+(source_file
+  (value_declaration
+    (identifier)
+    (type_parameter
+      (identifier))
+    (size_parameter
+      (identifier))
+    (parenthesized_pattern
+      (typed_pattern
+        (identifier)
+        (array_type
+          (identifier)
+          (type_name
+            (identifier)))))
+    (array_type
+      (identifier)
+      (type_name
+        (identifier)))
+    (identifier)))
+
+==================
+User-defined operator
+==================
+
+def (+++) (a: i32) (b: i32): i32 = a + b
+
+def x = 1 +++ 2
+
+---
+
+(source_file
+  (value_declaration
+    (operator_name
+      (operator))
+    (parenthesized_pattern
+      (typed_pattern
+        (identifier)
+        (type_name
+          (identifier))))
+    (parenthesized_pattern
+      (typed_pattern
+        (identifier)
+        (type_name
+          (identifier))))
+    (type_name
+      (identifier))
+    (binary_expression
+      (identifier)
+      (operator)
+      (identifier)))
+  (value_declaration
+    (identifier)
+    (binary_expression
+      (number)
+      (operator)
+      (number))))
+
+==================
+Import
+==================
+
+import "lib/github.com/diku-dk/sorts/merge_sort"
+
+---
+
+(source_file
+  (import_declaration
+    (string
+      (string_content))))

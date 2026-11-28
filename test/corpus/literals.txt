@@ -1,0 +1,93 @@
+==================
+Numbers
+==================
+
+def a = [0, 42, 0x20, 0b101, 1_000, 2u64, 1i32]
+
+---
+
+(source_file
+  (value_declaration
+    (identifier)
+    (array
+      (number)
+      (number)
+      (number)
+      (number)
+      (number)
+      (number)
+      (number))))
+
+==================
+Floats
+==================
+
+def a = [1.0, 0.95, 1e9, 1.5e-3f64, 31557600.0f64, 1f32]
+
+---
+
+(source_file
+  (value_declaration
+    (identifier)
+    (array
+      (float)
+      (float)
+      (float)
+      (float)
+      (float)
+      (float))))
+
+==================
+Characters
+==================
+
+def a = ['a', ' ', '\'', '\n', '\0']
+
+---
+
+(source_file
+  (value_declaration
+    (identifier)
+    (array
+      (char)
+      (char)
+      (char)
+      (char)
+      (char))))
+
+==================
+Strings
+==================
+
+def a = "Calm down, I know what I'm doing!\n" ++ "a\"b"
+
+---
+
+(source_file
+  (value_declaration
+    (identifier)
+    (binary_expression
+      (string
+        (string_content)
+        (escape_sequence))
+      (operator)
+      (string
+        (string_content)
+        (escape_sequence)
+        (string_content)))))
+
+==================
+Booleans and constructors
+==================
+
+def a = (true, false, #grass)
+
+---
+
+(source_file
+  (value_declaration
+    (identifier)
+    (tuple
+      (boolean)
+      (boolean)
+      (constructor))))

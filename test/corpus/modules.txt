@@ -1,0 +1,63 @@
+==================
+Modules
+==================
+
+module M = {
+  type t = i32
+  def f (x: t): t = x + 1
+}
+
+module type S = { type t val f : t -> t }
+
+module N : S = M
+
+module sorted = mk_sort i32
+
+open M
+
+---
+
+(source_file
+  (module_declaration
+    (identifier)
+    (module_body
+      (type_declaration
+        (identifier)
+        (type_name
+          (identifier)))
+      (value_declaration
+        (identifier)
+        (parenthesized_pattern
+          (typed_pattern
+            (identifier)
+            (type_name
+              (identifier))))
+        (type_name
+          (identifier))
+        (binary_expression
+          (identifier)
+          (operator)
+          (number)))))
+  (module_type_declaration
+    (identifier)
+    (signature_body
+      (type_declaration
+        (identifier))
+      (value_specification
+        (identifier)
+        (function_type
+          (type_name
+            (identifier))
+          (type_name
+            (identifier))))))
+  (module_declaration
+    (identifier)
+    (identifier)
+    (identifier))
+  (module_declaration
+    (identifier)
+    (module_application
+      (identifier)
+      (identifier)))
+  (open_declaration
+    (identifier)))

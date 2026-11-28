@@ -1,0 +1,166 @@
+==================
+Array and unique types
+==================
+
+def a (p: *[]i64) (grid: [m][n]u8): [][3]i32 = p
+
+---
+
+(source_file
+  (value_declaration
+    (identifier)
+    (parenthesized_pattern
+      (typed_pattern
+        (identifier)
+        (unique_type
+          (array_type
+            (type_name
+              (identifier))))))
+    (parenthesized_pattern
+      (typed_pattern
+        (identifier)
+        (array_type
+          (identifier)
+          (array_type
+            (identifier)
+            (type_name
+              (identifier))))))
+    (array_type
+      (array_type
+        (number)
+        (type_name
+          (identifier))))
+    (identifier)))
+
+==================
+Tuple, record and sum types
+==================
+
+type position = (i32, i32)
+
+type Queen = { row: i32, column: i32 }
+
+type plant = #grass | #clover | #radishes
+
+---
+
+(source_file
+  (type_declaration
+    (identifier)
+    (tuple_type
+      (type_name
+        (identifier))
+      (type_name
+        (identifier))))
+  (type_declaration
+    (identifier)
+    (record_type
+      (identifier)
+      (type_name
+        (identifier))
+      (identifier)
+      (type_name
+        (identifier))))
+  (type_declaration
+    (identifier)
+    (sum_type
+      (variant
+        (constructor))
+      (variant
+        (constructor))
+      (variant
+        (constructor)))))
+
+==================
+Existential and dependent types
+==================
+
+def a: (n: i64) -> ?[k].[k]i32 = f
+
+---
+
+(source_file
+  (value_declaration
+    (identifier)
+    (function_type
+      (identifier)
+      (type_name
+        (identifier))
+      (existential_type
+        (identifier)
+        (array_type
+          (identifier)
+          (type_name
+            (identifier)))))
+    (identifier)))
+
+==================
+Type application
+==================
+
+type opt 'a = #some a | #none
+
+def a (x: opt i32) = x
+
+---
+
+(source_file
+  (type_declaration
+    (identifier)
+    (type_parameter
+      (identifier))
+    (sum_type
+      (variant
+        (constructor)
+        (type_name
+          (identifier)))
+      (variant
+        (constructor))))
+  (value_declaration
+    (identifier)
+    (parenthesized_pattern
+      (typed_pattern
+        (identifier)
+        (type_application
+          (type_name
+            (identifier))
+          (type_name
+            (identifier)))))
+    (identifier)))
+
+==================
+Typed and record patterns
+==================
+
+def a =
+  let (k, divisor): (i64, i64) = (3, 1)
+  let {x, y = z} = p
+  in k
+
+---
+
+(source_file
+  (value_declaration
+    (identifier)
+    (let_expression
+      (binding
+        (typed_pattern
+          (tuple_pattern
+            (identifier)
+            (identifier))
+          (tuple_type
+            (type_name
+              (identifier))
+            (type_name
+              (identifier)))))
+      (tuple
+        (number)
+        (number))
+      (let_expression
+        (binding
+          (record_pattern
+            (identifier)
+            (identifier)
+            (identifier)))
+        (identifier)
+        (identifier)))))

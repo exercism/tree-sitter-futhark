@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up tree-sitter
+        uses: tree-sitter/setup-action/cli@v1
+        with:
+          tree-sitter-ref: v0.25.10
+
+      - name: Regenerate the parser
+        run: tree-sitter generate
+
+      - name: Check that src/ is up to date
+        run: git diff --exit-code -- src
+
+      - name: Run the corpus tests
+        run: tree-sitter test

@@ -1,0 +1,427 @@
+==================
+Application and indexing
+==================
+
+def a = mark garden[i] count
+def b = dominoes[i / 2, i % 2] + matrix[ii][jj]
+
+---
+
+(source_file
+  (value_declaration
+    (identifier)
+    (application
+      (application
+        (identifier)
+        (index_expression
+          (identifier)
+          (identifier)))
+      (identifier)))
+  (value_declaration
+    (identifier)
+    (binary_expression
+      (index_expression
+        (identifier)
+        (binary_expression
+          (identifier)
+          (operator)
+          (number))
+        (binary_expression
+          (identifier)
+          (operator)
+          (number)))
+      (operator)
+      (index_expression
+        (index_expression
+          (identifier)
+          (identifier))
+        (identifier)))))
+
+==================
+Slices
+==================
+
+def a = phrase[1:] ++ word[:v] ++ msg[start:stop] ++ xs[::-1]
+
+---
+
+(source_file
+  (value_declaration
+    (identifier)
+    (binary_expression
+      (binary_expression
+        (binary_expression
+          (index_expression
+            (identifier)
+            (slice
+              (number)))
+          (operator)
+          (index_expression
+            (identifier)
+            (slice
+              (identifier))))
+        (operator)
+        (index_expression
+          (identifier)
+          (slice
+            (identifier)
+            (identifier))))
+      (operator)
+      (index_expression
+        (identifier)
+        (slice
+          (unary_expression
+            (operator)
+            (number)))))))
+
+==================
+Qualified names and field access
+==================
+
+def a = i32.u8 (c - 'a') + s.0.1 + matches[0].1 + queen.row
+
+---
+
+(source_file
+  (value_declaration
+    (identifier)
+    (binary_expression
+      (binary_expression
+        (binary_expression
+          (application
+            (qualified_name
+              (identifier)
+              (identifier))
+            (parenthesized_expression
+              (binary_expression
+                (identifier)
+                (operator)
+                (char))))
+          (operator)
+          (field_access
+            (field_access
+              (identifier)
+              (number))
+            (number)))
+        (operator)
+        (field_access
+          (index_expression
+            (identifier)
+            (number))
+          (number)))
+      (operator)
+      (qualified_name
+        (identifier)
+        (identifier)))))
+
+==================
+Pipelines and sections
+==================
+
+def a = phrase |> filter (!= ' ') |> map (+1) |> reduce (+) 0 |> (== n)
+def b = merge_sort (i32.<=) xs
+
+---
+
+(source_file
+  (value_declaration
+    (identifier)
+    (binary_expression
+      (binary_expression
+        (binary_expression
+          (binary_expression
+            (identifier)
+            (operator)
+            (application
+              (identifier)
+              (right_section
+                (operator)
+                (char))))
+          (operator)
+          (application
+            (identifier)
+            (right_section
+              (operator)
+              (number))))
+        (operator)
+        (application
+          (application
+            (identifier)
+            (operator_section
+              (operator)))
+          (number)))
+      (operator)
+      (right_section
+        (operator)
+        (identifier))))
+  (value_declaration
+    (identifier)
+    (application
+      (application
+        (identifier)
+        (operator_section
+          (qualified_operator
+            (identifier)
+            (operator))))
+      (identifier))))
+
+==================
+Negation and not
+==================
+
+def a = rotate (-1) words
+def b = !any is_lower input && -f x * 2
+
+---
+
+(source_file
+  (value_declaration
+    (identifier)
+    (application
+      (application
+        (identifier)
+        (parenthesized_expression
+          (unary_expression
+            (operator)
+            (number))))
+      (identifier)))
+  (value_declaration
+    (identifier)
+    (binary_expression
+      (unary_expression
+        (operator)
+        (application
+          (application
+            (identifier)
+            (identifier))
+          (identifier)))
+      (operator)
+      (binary_expression
+        (unary_expression
+          (operator)
+          (application
+            (identifier)
+            (identifier)))
+        (operator)
+        (number)))))
+
+==================
+Operator precedence
+==================
+
+def a = 1 + 2 * 3 ** 4 << 1 & 7 == 0 || b
+
+---
+
+(source_file
+  (value_declaration
+    (identifier)
+    (binary_expression
+      (binary_expression
+        (binary_expression
+          (binary_expression
+            (binary_expression
+              (number)
+              (operator)
+              (binary_expression
+                (number)
+                (operator)
+                (binary_expression
+                  (number)
+                  (operator)
+                  (number))))
+            (operator)
+            (number))
+          (operator)
+          (number))
+        (operator)
+        (number))
+      (operator)
+      (identifier))))
+
+==================
+Ranges
+==================
+
+def a = (1..<6, 1...n, 0..2...10, verse..(verse - 1)..>1)
+
+---
+
+(source_file
+  (value_declaration
+    (identifier)
+    (tuple
+      (range
+        (number)
+        (number))
+      (range
+        (number)
+        (identifier))
+      (range
+        (number)
+        (number)
+        (number))
+      (range
+        (identifier)
+        (parenthesized_expression
+          (binary_expression
+            (identifier)
+            (operator)
+            (number)))
+        (number)))))
+
+==================
+With updates
+==================
+
+def a = (temp with [i] = temp[i+1]) with [i+1] = temp[i]
+def b = r with x = 3
+
+---
+
+(source_file
+  (value_declaration
+    (identifier)
+    (with_expression
+      (parenthesized_expression
+        (with_expression
+          (identifier)
+          (identifier)
+          (index_expression
+            (identifier)
+            (binary_expression
+              (identifier)
+              (operator)
+              (number)))))
+      (binary_expression
+        (identifier)
+        (operator)
+        (number))
+      (index_expression
+        (identifier)
+        (identifier))))
+  (value_declaration
+    (identifier)
+    (with_expression
+      (identifier)
+      (identifier)
+      (number))))
+
+==================
+Records
+==================
+
+def a = { value = value_str, unit }
+def b = (.x) a
+
+---
+
+(source_file
+  (value_declaration
+    (identifier)
+    (record
+      (record_field
+        (identifier)
+        (identifier))
+      (record_field
+        (identifier))))
+  (value_declaration
+    (identifier)
+    (application
+      (projection_section
+        (identifier))
+      (identifier))))
+
+==================
+Lambdas
+==================
+
+def a = foldl (\x -> \y -> x + y) 0
+def b = map (\(_, c) -> c)
+def c = \(x: i32): i32 -> x * 2
+
+---
+
+(source_file
+  (value_declaration
+    (identifier)
+    (application
+      (application
+        (identifier)
+        (parenthesized_expression
+          (lambda
+            (identifier)
+            (lambda
+              (identifier)
+              (binary_expression
+                (identifier)
+                (operator)
+                (identifier))))))
+      (number)))
+  (value_declaration
+    (identifier)
+    (application
+      (identifier)
+      (parenthesized_expression
+        (lambda
+          (tuple_pattern
+            (wildcard)
+            (identifier))
+          (identifier)))))
+  (value_declaration
+    (identifier)
+    (lambda
+      (parenthesized_pattern
+        (typed_pattern
+          (identifier)
+          (type_name
+            (identifier))))
+      (type_name
+        (identifier))
+      (binary_expression
+        (identifier)
+        (operator)
+        (number)))))
+
+==================
+Coercion and ascription
+==================
+
+def a = grid :> [m][n]u8
+def b = (x : i32)
+
+---
+
+(source_file
+  (value_declaration
+    (identifier)
+    (coercion
+      (identifier)
+      (array_type
+        (identifier)
+        (array_type
+          (identifier)
+          (type_name
+            (identifier))))))
+  (value_declaration
+    (identifier)
+    (parenthesized_expression
+      (identifier)
+      (type_name
+        (identifier)))))
+
+==================
+Backtick operator
+==================
+
+def a = x `max` y
+
+---
+
+(source_file
+  (value_declaration
+    (identifier)
+    (binary_expression
+      (identifier)
+      (identifier)
+      (identifier))))
